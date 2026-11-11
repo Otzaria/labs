@@ -8,6 +8,7 @@
 - Speed up time zone lookups while preserving existing Location behavior.
 
 - Correct TZif section parsing and validate truncated or malformed records.
+- Reject malformed coordinates in IANA zone.tab files.
 
 ## 0.11.2
 
