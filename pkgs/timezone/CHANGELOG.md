@@ -9,6 +9,7 @@
 
 - Correct TZif section parsing and validate truncated or malformed records.
 - Reject malformed coordinates in IANA zone.tab files.
+- Preserve the active TZif offset at Dart DateTime limits.
 
 ## 0.11.2
 
