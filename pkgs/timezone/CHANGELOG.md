@@ -1,5 +1,14 @@
 ## 0.11.3-wip
 
+- Speed up time zone lookups while preserving existing Location behavior.
+- Preserve the active time zone offset at the start of filtered data.
+- Validate serialized database entries and replace the active database atomically.
+- Correct TZif section parsing and validate truncated or malformed records.
+- Reject malformed coordinates in IANA zone.tab files.
+- Preserve the active TZif offset at Dart DateTime limits.
+- Close standalone HTTP clients and report unsuccessful database downloads.
+- Regenerate bundled 2026f data with the corrected initial offsets.
+
 - Update timezone database to 2026f.
 - Speed up embedded database decoding in AOT builds.
 
