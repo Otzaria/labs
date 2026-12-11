@@ -17,6 +17,36 @@ import 'package:timezone/src/tzdb.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 void main() {
+  test('compact data retains the complete database offsets at transitions', () {
+    all.initializeTimeZones();
+    final complete = Map<String, tz.Location>.of(tz.timeZoneDatabase.locations);
+    compact.initializeTimeZones();
+    final firstTransition = tz.timeZoneDatabase.locations.values
+        .expand((location) => location.transitionAt.skip(1))
+        .reduce((left, right) => left < right ? left : right);
+    final start = DateTime.utc(
+      DateTime.fromMillisecondsSinceEpoch(firstTransition, isUtc: true).year,
+    ).millisecondsSinceEpoch;
+
+    for (final location in tz.timeZoneDatabase.locations.values) {
+      final original = complete[location.name]!;
+      expect(
+        location.timeZone(start),
+        original.timeZone(start),
+        reason: '${location.name} at the start of the first UTC year',
+      );
+      for (final transition in location.transitionAt.skip(1)) {
+        for (final instant in [transition - 1, transition]) {
+          expect(
+            location.timeZone(instant),
+            original.timeZone(instant),
+            reason: '${location.name} at $instant',
+          );
+        }
+      }
+    }
+  });
+
   for (final (variant, initializeTimeZones) in <(String, void Function())>[
     ('latest', standard.initializeTimeZones),
     ('latest_all', all.initializeTimeZones),
